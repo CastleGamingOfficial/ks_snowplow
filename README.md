@@ -73,9 +73,44 @@ The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bo
 
 ## Configuration
 
-- `config/shared.lua`: allowed jobs, target mode, speed limits, weather bonuses, routes, sidewalk, patrol and booking rules, vehicles and extras, controls, stations, `Config.RouteSettings`.
-- `config/server.lua`: payouts, vehicle deposit, payment account, plate prefix, booking escrow account (`svConfig.BookingAccount`), optional Discord webhook.
-- `locales/en.json`, `locales/fr.json`: English and French strings. Set the language with `setr ox:locale fr` in `server.cfg` (ox_lib falls back to English if a string is missing). Available: `en`, `fr`.
+All options are plain Lua tables you can edit without touching the scripts. Restart the resource (`ensure ks_snowplow`) after changes.
+
+### `config/shared.lua`
+
+| Option | What it controls |
+|---|---|
+| `Config.ServerName` | Server name used in branding. |
+| `Config.Job` | `requireJob`, `allowedJobs` (add any job name), `requireDuty`, `alwaysShowBlip`. |
+| `Config.Target` | `'ox_target'`, `'qb-target'`, or `'textui'`. |
+| `Config.Speed` | `useKmh` (false = mph), plowing `min` and `max` speed. |
+| `Config.WeatherBonus` | `enabled` and pay `multiplier` during snow (Renewed-Weathersync). |
+| `Config.RoadPatrol` | `enabled`, `cellSize`, `cooldownMinutes`, `sectionsPerPaycheck`, `minSectionsToFinish`, `maxShiftSeconds`. |
+| `Config.RouteSettings` | `clearRadius`, and the minimap overlay: `highlight` (on/off), `highlightColor`, `highlightWidth`. |
+| `Config.Sidewalk` | `enabled`, ATV `vehicleModel`, `clearRadius`, `minSpeed`/`maxSpeed`, and sidewalk `routes` (checkpoints). |
+| `Config.Particles` | Spray effect `enabled`, `asset`, `effect`, `scale`. |
+| `Config.HUD` | `enabled` toggles the on-screen HUD. |
+| `Config.Blips` | Sprite, color, and scale for depot, checkpoint, return, and vehicle blips. |
+| `Config.Vehicles` | Plow models, labels, and `plowExtra` / `angleExtras` indexes for your vehicle pack. |
+| `Config.Controls` | `raise`, `lower`, `left`, `right` keys. |
+| `Config.Stations` | Depots: coordinates, labels, and vehicle spawn points. |
+| `Config.Routes` | Road routes: id, label, description, `maxSpeed`, and `points`. Add your own routes. |
+| `Config.Booking` | `enabled`, `requestCommand`, `jobsCommand`, `expireMinutes`, `maxActivePerPlayer`, `price` range, `cellSize`, `minSpeed`, `lotSizes` (radius and required coverage). |
+
+### `config/server.lua`
+
+| Option | What it controls |
+|---|---|
+| `svConfig.Webhook` / `WebhookName` / `WebhookColor` | Discord shift logs; leave `Webhook` empty to disable. |
+| `svConfig.Account` | Payout account: `'cash'`, `'bank'`, or `'crypto'`. |
+| `svConfig.Bail` | Refundable vehicle deposit (`0` disables). |
+| `svConfig.PlatePrefix` | 4-character plate prefix. |
+| `svConfig.RouteSectionPay` / `RouteBonusPay` | Pay ranges per route section and completion bonus. |
+| `svConfig.PatrolIntervalPay` / `PatrolBonusPay` | Pay ranges for patrol paychecks and the completion bonus. |
+| `svConfig.BookingAccount` | Account bookings are paid from (held in escrow). |
+
+### Locales
+
+`locales/en.json` and `locales/fr.json` hold all UI text. Set the language with `setr ox:locale fr` in `server.cfg` (falls back to English). Copy `en.json` to add another language.
 
 ## Tests
 
