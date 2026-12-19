@@ -75,7 +75,7 @@ The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bo
 
 - `config/shared.lua`: allowed jobs, target mode, speed limits, weather bonuses, routes, sidewalk, patrol and booking rules, vehicles and extras, controls, stations, `Config.RouteSettings`.
 - `config/server.lua`: payouts, vehicle deposit, payment account, plate prefix, booking escrow account (`svConfig.BookingAccount`), optional Discord webhook.
-- `locales/en.json`: English strings.
+- `locales/en.json`, `locales/fr.json`: English and French strings. Set the language with `setr ox:locale fr` in `server.cfg` (ox_lib falls back to English if a string is missing). Available: `en`, `fr`.
 
 ## Tests
 
@@ -92,7 +92,9 @@ ks_snowplow/
 ├── config/
 │   ├── server.lua
 │   └── shared.lua
-├── locales/en.json
+├── locales/
+│   ├── en.json
+│   └── fr.json
 ├── server/
 │   ├── booking.lua
 │   └── main.lua

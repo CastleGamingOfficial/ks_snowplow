@@ -1,5 +1,8 @@
 # Changelog - ks_snowplow
 
+## v0.3.1
+- Added a full French locale (`locales/fr.json`) covering menus, notifications, HUD, bookings, and webhook text.
+
 ## v0.3
 - Added ATV sidewalk plowing: a Legion Square sidewalk route usable only with the Snowplow ATV (lower speed limits, driver-seat and speed checks on the server). The ATV cannot be used for road routes, patrol, or bookings.
 - Added an experimental minimap/map overlay: each uncleared sector of an assigned route is highlighted on the minimap (nearest road segment) and disappears when the server accepts it. No GPS waypoint is set and nothing is drawn on the in-world road.
