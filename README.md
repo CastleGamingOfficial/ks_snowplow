@@ -33,6 +33,6 @@ Route sectors are highlighted on the minimap (experimental) and clear as you com
 
 Vehicle extras rely on the naming of the configured custom vehicles; update `Config.Vehicles` if your model differs.
 
-Mocked tests live in `tests/` and run with `lua5.4 tests/<name>.lua` from a copy of the resource.
+Mocked tests live in `tests/`; run them from the directory containing the `ks_snowplow` folder, e.g. `lua5.4 ks_snowplow/tests/sidewalk_server.lua`.
 
 Development happens in the private KnightshiftScripting repository; this repository is the public release mirror.
