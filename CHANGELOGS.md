@@ -1,5 +1,9 @@
 # Changelog - ks_snowplow
 
+## v1.1.0
+- Added a speed lock for the snowplow vehicles (the spawn names in `Config.Vehicles`, including the ATV): capped at 75 km/h on highways/freeways and 35 km/h on city streets.
+- Added `Config.SpeedLimit` (limits, highway street patterns, exact street lists, extra models) and `client/speedlimit.lua`.
+
 ## v1.0.0
 - Added a console version and update check against the latest public GitHub release, with the `ks_snowplow_version` command.
 - Added `svConfig.VersionCheck`.

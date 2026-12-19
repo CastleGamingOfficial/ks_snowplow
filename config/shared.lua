@@ -99,6 +99,18 @@ Config.Vehicles = {
     { model = 'snowplow',   label = 'HVY Heavy Snowplow',   description = 'Heavy Duty Highway Snowplow', plowExtra = 1, angleExtras = { left = 2, right = 3 } },
 }
 
+-- Speed lock for the work vehicles (the models in Config.Vehicles). Players physically cannot exceed it.
+-- A vehicle is capped at the highway speed on freeways/highways and at the city speed on every other road.
+Config.SpeedLimit = {
+    enabled = true,
+    highway = 75, -- km/h on interstates, highways and freeways
+    city = 35,    -- km/h on every other road
+    highwayPatterns = { 'fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate' }, -- street names containing any of these count as highway
+    highwayStreets = {}, -- exact street names to treat as highway, e.g. { 'Joshua Rd' }
+    cityStreets = {},    -- exact street names forced to the city limit
+    extraModels = {},    -- extra vehicle spawn names to limit besides Config.Vehicles
+}
+
 Config.Controls = {
     raise = 'NUMPAD8',
     lower = 'NUMPAD2',

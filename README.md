@@ -1,6 +1,6 @@
 # ks_snowplow
 
-A snowplow operations resource for KnightshiftRP on **Qbox/QBX** (v1.0.0): assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
+A snowplow operations resource for KnightshiftRP on **Qbox/QBX** (v1.1.0): assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
 
 See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
@@ -114,6 +114,12 @@ The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bo
 
 The console prints the version and whether a newer public release exists on start, re-checks every `intervalHours`, and `ks_snowplow_version` checks on demand. Configure with `svConfig.VersionCheck`.
 
+## Speed lock
+
+Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **75 km/h on highways, freeways and interstates, 35 km/h on every other road**. The cap is applied with `SetVehicleMaxSpeed`, so players cannot exceed it, and it is removed when they leave the vehicle. Other vehicles are never limited.
+
+Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
+
 ## Customizing depots, vehicles, routes and bookings
 
 Everything below lives in `config/shared.lua` (payouts are in `config/server.lua`). Edit the file, save, then run `ensure ks_snowplow` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
@@ -194,6 +200,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `Config.HUD` | `enabled` toggles the on-screen HUD. |
 | `Config.Blips` | Sprite, color, and scale for depot, checkpoint, return, and vehicle blips. |
 | `Config.Vehicles` | Plow models, labels, and `plowExtra` / `angleExtras` indexes for your vehicle pack. |
+| `Config.SpeedLimit` | Speed lock: `enabled`, `highway`/`city` km/h, `highwayPatterns`, `highwayStreets`, `cityStreets`, `extraModels`. |
 | `Config.Controls` | `raise`, `lower`, `left`, `right` keys. |
 | `Config.Stations` | Depots: coordinates, labels, and vehicle spawn points. |
 | `Config.Routes` | Road routes: id, label, description, `maxSpeed`, and `points`. Add your own routes. |
