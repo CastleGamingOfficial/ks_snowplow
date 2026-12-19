@@ -1,0 +1,18 @@
+# Changelog - ks_snowplow
+
+## v0.3
+- Added ATV sidewalk plowing: a Legion Square sidewalk route usable only with the Snowplow ATV (lower speed limits, driver-seat and speed checks on the server). The ATV cannot be used for road routes, patrol, or bookings.
+- Added an experimental minimap/map overlay: each uncleared sector of an assigned route is highlighted on the minimap (nearest road segment) and disappears when the server accepts it. No GPS waypoint is set and nothing is drawn on the in-world road.
+- Sectors can now be cleared in any order.
+- Added `Config.RouteSettings` (`highlight`, `highlightColor`, `highlightWidth`).
+- Added mocked tests for the sidewalk server logic and the route map client.
+- Expanded documentation.
+- First public release of this standalone repository.
+
+## v0.2
+- Added additional snowplow routes.
+- Added business plow bookings (`/plowrequest`, `/plowjobs`) with escrowed payment, operator assignment, lot coverage, cancellation, and expiry refunds.
+- Relocated depots and added a Grapeseed snowplow depot; moved the Sandy Shores plow location.
+
+## v0.1
+- Initial release: snowplow job with depots, vehicle selection, assigned routes, statewide road patrol, plow controls (raise, lower, angle), weather bonus, HUD, and bank payments.

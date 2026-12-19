@@ -1,8 +1,15 @@
 # ks_snowplow
 
-A snowplow operations resource for KnightshiftRP on **Qbox/QBX**: assigned road and sidewalk routes, statewide road patrol, and business plow bookings.
+A snowplow operations resource for KnightshiftRP on **Qbox/QBX**: assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
 
-Requires [ox_lib](https://github.com/overextended/ox_lib) and `qbx_core`.
+See [CHANGELOGS.md](CHANGELOGS.md) for release history.
+
+## Requirements
+
+- FiveM server with [Qbox/QBX](https://github.com/Qbox-project) (`qbx_core`)
+- [ox_lib](https://github.com/overextended/ox_lib)
+- Snowplow vehicle models (the vehicle extras rely on the naming of the configured custom vehicles; update `Config.Vehicles` and the extra indexes if yours differ)
+- Optional: `ox_target` (default target mode; text UI is the fallback), `qbx_vehiclekeys`, Renewed-Weathersync (snow weather payout multiplier)
 
 ## Installation
 
@@ -15,24 +22,80 @@ Requires [ox_lib](https://github.com/overextended/ox_lib) and `qbx_core`.
    ensure ks_snowplow
    ```
 
-3. Add the `snowplow` (or allowed `tow`/`trucker`) job to QBX if not present.
+3. Add the `snowplow` job (or use `tow` / `trucker`) in QBX, unless `Config.Job.requireJob` is disabled.
 
-## Player flow
+## How it works
+
+### Player flow
 
 1. Go on duty with an allowed job and visit a snowplow depot.
-2. Select a snowplow unit, then choose a regional route, statewide patrol, or a sidewalk route (Snowplow ATV only).
-3. Raise, lower, or angle the plow with the configured controls.
-4. Complete the route requirement and return to a depot to finish.
+2. Open the depot menu and select a snowplow unit (a deposit is taken and refunded on return).
+3. Choose an assignment: a regional route, statewide road patrol, or a sidewalk route (ATV only).
+4. Raise, lower, or angle the plow with the controls and drive within the plowing speed limits.
+5. Meet the route or patrol requirement and return to a depot to finish.
 
-Route sectors are highlighted on the minimap (experimental) and clear as you complete them. Highlights never draw on the in-world road.
+### Assignment modes
+
+| Mode | Behavior |
+|---|---|
+| Assigned route | Sequence of road checkpoints, snapped to nearby road nodes. Each cleared section pays a random amount in its configured range. |
+| Sidewalk route | Snowplow ATV clears sidewalk checkpoints at a lower speed, then returns to a depot. Pays the configured section and completion amounts. |
+| Statewide road patrol | Clear unique road grid cells across San Andreas. Each cell has a cooldown before it can pay again. |
+
+The server validates everything: job and duty, vehicle ownership, distance to each checkpoint, driver seat and speed (sidewalks), and prevents repeat payment for the same section or recently cleared patrol cells.
+
+### Minimap route highlights (experimental)
+
+Assigned road and sidewalk routes highlight the nearest road segment for each uncleared sector on the minimap and map. Sectors can be cleared in any order; each highlight and checkpoint blip disappears once the server accepts it. No GPS waypoint is set, and nothing is drawn on the in-world road.
+
+Limitations: the game may not load distant road nodes until you are closer, and a nearby segment does not represent the entire route. Sidewalk coordinates (Legion Square) are approximate and may need adjusting. Patrol and bookings have no overlay.
+
+Set `Config.RouteSettings.highlight = false` to show only checkpoint blips; `highlightColor` and `highlightWidth` tune the look.
+
+### Sidewalk plowing
+
+The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bookings). Drive through each checkpoint in any order at the configured sidewalk speed, then return to a depot. Configure it under `Config.Sidewalk`. Clearing records progress and plays the spray effect; it does not remove GTA's snow or create snowbanks.
+
+### Business plow bookings
+
+- `/plowrequest`: choose a lot size, set a payment, and optionally book a specific on-duty operator. Payment is taken from the bank up front and held in escrow.
+- `/plowjobs` (or **Booked Plow Jobs** in the depot menu): operators accept a job and drive an eligible road snowplow over the lot until coverage is met, then receive the escrowed payment.
+- Requests can be cancelled for a full refund until an operator accepts. Unaccepted requests expire after `Config.Booking.expireMinutes` and are refunded (pending refunds for offline players are held in memory only).
+
+### Controls
+
+| Action | Default key |
+|---|---|
+| Raise plow | `NUMPAD8` |
+| Lower plow | `NUMPAD2` |
+| Angle plow left | `NUMPAD4` |
+| Angle plow right | `NUMPAD6` |
 
 ## Configuration
 
-- `config/shared.lua`: jobs, plowing limits, weather bonuses, routes, sidewalk routes, patrol/booking rules, vehicles, controls, stations, `Config.RouteSettings`.
-- `config/server.lua`: plates, payouts, account, bail, optional Discord webhook.
+- `config/shared.lua`: allowed jobs, target mode, speed limits, weather bonuses, routes, sidewalk, patrol and booking rules, vehicles and extras, controls, stations, `Config.RouteSettings`.
+- `config/server.lua`: payouts, vehicle deposit, payment account, plate prefix, booking escrow account (`svConfig.BookingAccount`), optional Discord webhook.
+- `locales/en.json`: English strings.
 
-Vehicle extras rely on the naming of the configured custom vehicles; update `Config.Vehicles` if your model differs.
+## Tests
 
-Mocked tests live in `tests/`; run them from the directory containing the `ks_snowplow` folder, e.g. `lua5.4 ks_snowplow/tests/sidewalk_server.lua`.
+Mocked Lua tests are in `tests/`. From the directory containing the `ks_snowplow` folder, run for example `lua5.4 ks_snowplow/tests/sidewalk_server.lua`.
 
-Development happens in the private KnightshiftScripting repository; this repository is the public release mirror.
+## File layout
+
+```text
+ks_snowplow/
+├── client/
+│   ├── booking.lua
+│   ├── main.lua
+│   └── route_map.lua
+├── config/
+│   ├── server.lua
+│   └── shared.lua
+├── locales/en.json
+├── server/
+│   ├── booking.lua
+│   └── main.lua
+├── tests/
+└── fxmanifest.lua
+```
