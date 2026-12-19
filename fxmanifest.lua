@@ -25,6 +25,7 @@ server_scripts {
     'config/server.lua',
     'server/main.lua',
     'server/booking.lua',
+    'server/version.lua',
 }
 
 files {

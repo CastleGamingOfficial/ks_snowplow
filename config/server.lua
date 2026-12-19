@@ -19,3 +19,10 @@ svConfig.PatrolBonusPay = { min = 800, max = 1400 }   -- Paid when returning the
 
 -- Business plow bookings
 svConfig.BookingAccount = 'bank' -- Account the requester pays from (held in escrow until the job ends)
+
+-- Console version/update check against the latest public GitHub release
+svConfig.VersionCheck = {
+    enabled = true,
+    repo = 'CastleGamingOfficial/ks_snowplow',
+    intervalHours = 6, -- Re-check interval; only prints again when an update is available
+}

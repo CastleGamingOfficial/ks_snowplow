@@ -1,6 +1,6 @@
 # ks_snowplow
 
-A snowplow operations resource for KnightshiftRP on **Qbox/QBX**: assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
+A snowplow operations resource for KnightshiftRP on **Qbox/QBX** (v1.0.0): assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
 
 See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
@@ -110,6 +110,10 @@ The Snowplow ATV is reserved for sidewalk routes (not road routes, patrol, or bo
 | Angle plow left | `NUMPAD4` |
 | Angle plow right | `NUMPAD6` |
 
+## Version check
+
+The console prints the version and whether a newer public release exists on start, re-checks every `intervalHours`, and `ks_snowplow_version` checks on demand. Configure with `svConfig.VersionCheck`.
+
 ## Customizing depots, vehicles, routes and bookings
 
 Everything below lives in `config/shared.lua` (payouts are in `config/server.lua`). Edit the file, save, then run `ensure ks_snowplow` (or restart the server). Each entry is a plain Lua table: copy an existing block to add one, delete a block to remove one. Every `id` must be unique.
@@ -206,6 +210,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `svConfig.RouteSectionPay` / `RouteBonusPay` | Pay ranges per route section and completion bonus. |
 | `svConfig.PatrolIntervalPay` / `PatrolBonusPay` | Pay ranges for patrol paychecks and the completion bonus. |
 | `svConfig.BookingAccount` | Account bookings are paid from (held in escrow). |
+| `svConfig.VersionCheck` | Console version/update check (`enabled`, `intervalHours`). |
 
 ### Locales
 
@@ -215,23 +220,14 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 
 Mocked Lua tests are in `tests/`. From the directory containing the `ks_snowplow` folder, run for example `lua5.4 ks_snowplow/tests/sidewalk_server.lua`.
 
-## File layout
+## Layout
 
 ```text
 ks_snowplow/
-├── client/
-│   ├── booking.lua
-│   ├── main.lua
-│   └── route_map.lua
-├── config/
-│   ├── server.lua
-│   └── shared.lua
-├── locales/
-│   ├── en.json
-│   └── fr.json
-├── server/
-│   ├── booking.lua
-│   └── main.lua
-├── tests/
+├── client/        main.lua, route_map.lua, booking.lua
+├── config/        shared.lua, server.lua
+├── locales/       en.json, fr.json
+├── server/        main.lua, booking.lua, version.lua
+├── tests/         route_map_client.lua, sidewalk_server.lua
 └── fxmanifest.lua
 ```

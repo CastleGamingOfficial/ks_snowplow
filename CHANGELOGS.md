@@ -1,5 +1,9 @@
 # Changelog - ks_snowplow
 
+## v1.0.0
+- Added a console version and update check against the latest public GitHub release, with the `ks_snowplow_version` command.
+- Added `svConfig.VersionCheck`.
+
 ## v0.3.1
 - Added a full French locale (`locales/fr.json`) covering menus, notifications, HUD, bookings, and webhook text.
 
