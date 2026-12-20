@@ -1,7 +1,17 @@
 # Changelog - ks_snowplow
 
-## v1.1.1
+## v1.2.2
 - Speed lock now uses mph: `Config.SpeedLimit.unit = 'mph'` (default) with 45 mph on highways and 25 mph on other roads. Set `unit = 'kmh'` to use km/h.
+
+## v1.2.1
+- Rebalanced payouts to be more realistic: route sections $30-45 (bonus $200-300), patrol paycheck $80-120 (bonus $120-200), bail $250, and booking prices $100-3,000.
+- Fixed the speed lock not holding: it now also sets `SetEntityMaxSpeed` and clamps the forward speed every frame while above the cap (downhill and boosts no longer exceed it).
+- Minimap route highlights now fall back to a circle around the checkpoint when no road segment is available (not streamed in yet or too long), and upgrade to the road segment once it is.
+
+## v1.2.0
+- Added a management boss menu: bosses of the job can hire nearby players and fire employees (online or offline, below their own grade).
+- Added a locker room (personal or shared `ox_inventory` stash) and a job garage (take out or store the job's `Config.Vehicles` models).
+- All three locations are set with coordinates in `Config.Management`; English and French strings included.
 
 ## v1.1.0
 - Added a speed lock for the snowplow vehicles (the spawn names in `Config.Vehicles`, including the ATV): capped at 75 km/h on highways/freeways and 35 km/h on city streets.

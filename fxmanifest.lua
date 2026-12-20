@@ -4,7 +4,7 @@ game 'gta5'
 name 'ks_snowplow'
 author 'KnightshiftRP'
 description 'KnightshiftRP Statewide Snowplow Operations'
-version '1.1.1'
+version '1.2.2'
 
 ox_lib 'locale'
 
@@ -17,6 +17,7 @@ shared_scripts {
 
 client_scripts {
     'client/speedlimit.lua',
+    'client/management.lua',
     '@qbx_core/modules/playerdata.lua',
     'client/route_map.lua',
     'client/main.lua',
@@ -27,6 +28,7 @@ server_scripts {
     'config/server.lua',
     'server/main.lua',
     'server/booking.lua',
+    'server/management.lua',
     'server/version.lua',
 }
 

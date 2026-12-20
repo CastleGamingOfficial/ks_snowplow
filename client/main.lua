@@ -341,7 +341,7 @@ local function setupRoute()
         activeJob.sectionBlips[i] = blip
     end
     if Config.RouteSettings.highlight then
-        SnowplowRouteMap.show(activeJob.sectionPoints, Config.RouteSettings.highlightColor, Config.RouteSettings.highlightWidth)
+        SnowplowRouteMap.show(activeJob.sectionPoints, Config.RouteSettings.highlightColor, Config.RouteSettings.highlightWidth, Config.RouteSettings.clearRadius)
     end
 end
 

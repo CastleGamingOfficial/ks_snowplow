@@ -1,6 +1,6 @@
 # ks_snowplow
 
-A snowplow operations resource for KnightshiftRP on **Qbox/QBX** (v1.1.0): assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
+A snowplow operations resource for KnightshiftRP on **Qbox/QBX** (v1.2.2): assigned road routes, ATV sidewalk routes, statewide road patrol, and business plow bookings.
 
 See [CHANGELOGS.md](CHANGELOGS.md) for release history.
 
@@ -85,7 +85,7 @@ The server validates everything: job and duty, vehicle ownership, distance to ea
 
 ### Minimap route highlights (experimental)
 
-Assigned road and sidewalk routes highlight the nearest road segment for each uncleared sector on the minimap and map. Sectors can be cleared in any order; each highlight and checkpoint blip disappears once the server accepts it. No GPS waypoint is set, and nothing is drawn on the in-world road.
+Assigned road and sidewalk routes highlight the nearest road segment for each uncleared sector on the minimap and map. If no road segment is available yet (not streamed in, or too long), a circle around the checkpoint is shown instead and upgraded to the road segment once it loads. Sectors can be cleared in any order; each highlight and checkpoint blip disappears once the server accepts it. No GPS waypoint is set, and nothing is drawn on the in-world road.
 
 Limitations: the game may not load distant road nodes until you are closer, and a nearby segment does not represent the entire route. Sidewalk coordinates (Legion Square) are approximate and may need adjusting. Patrol and bookings have no overlay.
 
@@ -119,6 +119,20 @@ The console prints the version and whether a newer public release exists on star
 Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **45 mph on highways, freeways and interstates, 25 mph on every other road**. The cap is applied with `SetVehicleMaxSpeed` and `SetEntityMaxSpeed`, and the forward speed is clamped every frame while above it, so players cannot exceed it (downhill and boosts included). It is removed when they leave the vehicle. Other vehicles are never limited.
 
 Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `unit` (`'mph'` by default, or `'kmh'`), `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
+
+## Management: boss menu, locker room and garage
+
+Each job has three extra locations, set in `Config.Management` in `config/shared.lua`. Stand where you want one in-game, copy your coordinates and paste them into its `coords` (and `garage.spawn` for the vehicle spawn point). Restart the resource afterwards.
+
+| Location | Who can use it | What it does |
+|---|---|---|
+| Boss menu (`bossMenu`) | Bosses of `Config.Management.job` (the job's boss grade, `isboss` in `qbx_core` jobs) | **Hire** a nearby player (starts at `hire.grade`, within `hire.maxDistance` of the boss) or **fire** an employee. Bosses cannot fire themselves or anyone of equal or higher grade. |
+| Locker room (`locker`) | Members of the job | Opens an `ox_inventory` stash: one per player (`personal = true`) or one shared stash. Set `slots` and `weight`. |
+| Job garage (`garage`) | Members of the job (on duty if the job requires duty) | Take out any vehicle in `Config.Vehicles`, or store the one you took out (it must be within `returnDistance` of the garage). One garage vehicle per player; it is removed if they disconnect. |
+
+Set `enabled = false` on `Config.Management` or on any single location to turn it off, and remove a `blip` line to hide its map blip. The garage is separate from the depot shift flow, and the speed lock applies to its vehicles. Requirements: `ox_inventory` for the locker room, and a `qbx_core` that provides `AddPlayerToJob`, `RemovePlayerFromJob`, `SetPlayerPrimaryJob` and `GetGroupMembers`.
+
+Give your boss grade `isboss = true` in `qbx_core/shared/jobs.lua` (see the job setup section above).
 
 ## Customizing depots, vehicles, routes and bookings
 
@@ -200,6 +214,7 @@ All options are plain Lua tables you can edit without touching the scripts. Rest
 | `Config.HUD` | `enabled` toggles the on-screen HUD. |
 | `Config.Blips` | Sprite, color, and scale for depot, checkpoint, return, and vehicle blips. |
 | `Config.Vehicles` | Plow models, labels, and `plowExtra` / `angleExtras` indexes for your vehicle pack. |
+| `Config.Management` | Boss menu, locker room and garage: `job`, `hire`, and the `bossMenu`/`locker`/`garage` locations. |
 | `Config.SpeedLimit` | Speed lock: `enabled`, `unit` (`mph`/`kmh`), `highway`/`city` speeds, `highwayPatterns`, `highwayStreets`, `cityStreets`, `extraModels`. |
 | `Config.Controls` | `raise`, `lower`, `left`, `right` keys. |
 | `Config.Stations` | Depots: coordinates, labels, and vehicle spawn points. |
@@ -231,10 +246,10 @@ Mocked Lua tests are in `tests/`. From the directory containing the `ks_snowplow
 
 ```text
 ks_snowplow/
-├── client/        speedlimit.lua, main.lua, route_map.lua, booking.lua
+├── client/        speedlimit.lua, management.lua, main.lua, route_map.lua, booking.lua
 ├── config/        shared.lua, server.lua
 ├── locales/       en.json, fr.json
-├── server/        main.lua, booking.lua, version.lua
+├── server/        main.lua, booking.lua, management.lua, version.lua
 ├── shared/        speedlimit.lua
 ├── tests/         route_map_client.lua, sidewalk_server.lua
 └── fxmanifest.lua

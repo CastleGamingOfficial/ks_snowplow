@@ -112,6 +112,42 @@ Config.SpeedLimit = {
     extraModels = {},    -- extra vehicle spawn names to limit besides Config.Vehicles
 }
 
+-- Management: boss menu (hire/fire), locker room and job garage. Move any location by changing its coords.
+-- Stand where you want it in-game, copy your coordinates and paste them here (garage.spawn is where the vehicle appears).
+Config.Management = {
+    enabled = true,
+    job = 'snowplow',          -- Job managed here. Only its members can use the locker room and garage; only its bosses the boss menu.
+    label = 'Snowplow Operations',
+    interactDistance = 2.0,   -- How close players must be to use a location
+    hire = {
+        grade = 0,            -- Grade new hires start at
+        maxDistance = 5.0,    -- The new hire must be this close to the boss
+    },
+    bossMenu = {
+        enabled = true,
+        label = 'Snowplow Operations Management',
+        coords = vector3(105.00, -1090.50, 29.30),
+        blip = { sprite = 351, color = 5, scale = 0.7 }, -- Remove this line to hide the blip
+    },
+    locker = {
+        enabled = true,       -- Needs ox_inventory
+        label = 'Snowplow Operations Locker Room',
+        coords = vector3(103.00, -1092.50, 29.30),
+        personal = true,      -- true = one stash per player, false = one shared stash
+        slots = 50,
+        weight = 100000,
+        blip = { sprite = 366, color = 5, scale = 0.7 },
+    },
+    garage = {
+        enabled = true,
+        label = 'Snowplow Operations Garage',
+        coords = vector3(121.00, -1077.00, 29.20),
+        spawn = vector4(124.00, -1074.00, 29.19, 340.0),    -- Where the vehicle appears
+        returnDistance = 15.0, -- How close the vehicle must be to the garage to store it
+        blip = { sprite = 357, color = 5, scale = 0.7 },
+    },
+}
+
 Config.Controls = {
     raise = 'NUMPAD8',
     lower = 'NUMPAD2',
@@ -310,7 +346,7 @@ Config.Booking = {
     jobsCommand = 'plowjobs',       -- Opens the booked jobs board for operators
     expireMinutes = 30,             -- Open requests expire (and are refunded) after this long
     maxActivePerPlayer = 2,         -- Open or in-progress requests one player can have
-    price = { min = 500, max = 15000 },
+    price = { min = 100, max = 3000 },
     cellSize = 10.0,                -- Meters per coverage grid cell inside the lot
     minSpeed = 2.0,                 -- m/s the plow must be moving to count coverage
     lotSizes = {
