@@ -116,7 +116,7 @@ The console prints the version and whether a newer public release exists on star
 
 ## Speed lock
 
-Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **45 mph on highways, freeways and interstates, 25 mph on every other road**. The cap is applied with `SetVehicleMaxSpeed`, so players cannot exceed it, and it is removed when they leave the vehicle. Other vehicles are never limited.
+Vehicles whose spawn name is listed in `Config.Vehicles` (plus `Config.SpeedLimit.extraModels`) are physically limited while a player drives them: **45 mph on highways, freeways and interstates, 25 mph on every other road**. The cap is applied with `SetVehicleMaxSpeed` and `SetEntityMaxSpeed`, and the forward speed is clamped every frame while above it, so players cannot exceed it (downhill and boosts included). It is removed when they leave the vehicle. Other vehicles are never limited.
 
 Highways are detected by street name: a street whose name contains any entry of `highwayPatterns` ('fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate') is a highway. Add exact names to `highwayStreets` or `cityStreets` to override. Configure `unit` (`'mph'` by default, or `'kmh'`), `highway`, `city`, `enabled` and `extraModels` under `Config.SpeedLimit` in `config/shared.lua`; set `enabled = false` to turn it off. Moving from a highway onto a city street brings the vehicle down to the lower cap.
 
@@ -231,10 +231,11 @@ Mocked Lua tests are in `tests/`. From the directory containing the `ks_snowplow
 
 ```text
 ks_snowplow/
-├── client/        main.lua, route_map.lua, booking.lua
+├── client/        speedlimit.lua, main.lua, route_map.lua, booking.lua
 ├── config/        shared.lua, server.lua
 ├── locales/       en.json, fr.json
 ├── server/        main.lua, booking.lua, version.lua
+├── shared/        speedlimit.lua
 ├── tests/         route_map_client.lua, sidewalk_server.lua
 └── fxmanifest.lua
 ```
