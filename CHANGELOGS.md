@@ -1,5 +1,8 @@
 # Changelog - ks_snowplow
 
+## v1.1.1
+- Speed lock now uses mph: `Config.SpeedLimit.unit = 'mph'` (default) with 45 mph on highways and 25 mph on other roads. Set `unit = 'kmh'` to use km/h.
+
 ## v1.1.0
 - Added a speed lock for the snowplow vehicles (the spawn names in `Config.Vehicles`, including the ATV): capped at 75 km/h on highways/freeways and 35 km/h on city streets.
 - Added `Config.SpeedLimit` (limits, highway street patterns, exact street lists, extra models) and `client/speedlimit.lua`.

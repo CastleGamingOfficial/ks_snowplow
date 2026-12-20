@@ -103,8 +103,9 @@ Config.Vehicles = {
 -- A vehicle is capped at the highway speed on freeways/highways and at the city speed on every other road.
 Config.SpeedLimit = {
     enabled = true,
-    highway = 75, -- km/h on interstates, highways and freeways
-    city = 35,    -- km/h on every other road
+    unit = 'mph', -- 'mph' or 'kmh': the unit of highway and city below
+    highway = 45, -- on interstates, highways and freeways
+    city = 25,    -- on every other road
     highwayPatterns = { 'fwy', 'freeway', 'hwy', 'highway', 'route', 'interstate' }, -- street names containing any of these count as highway
     highwayStreets = {}, -- exact street names to treat as highway, e.g. { 'Joshua Rd' }
     cityStreets = {},    -- exact street names forced to the city limit

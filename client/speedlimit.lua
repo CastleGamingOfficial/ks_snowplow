@@ -31,7 +31,7 @@ CreateThread(function()
             local coords = GetEntityCoords(vehicle)
             local streetHash = GetStreetNameAtCoord(coords.x, coords.y, coords.z)
             local limit = KsSpeedLimit.limitFor(GetStreetNameFromHashKey(streetHash), cfg)
-            capMs = limit / 3.6
+            capMs = limit * (cfg.unit == 'kmh' and (1 / 3.6) or 0.44704)
             SetVehicleMaxSpeed(vehicle, capMs)
             SetEntityMaxSpeed(vehicle, capMs)
             Wait(250)

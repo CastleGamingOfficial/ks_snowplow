@@ -16,7 +16,7 @@ function KsSpeedLimit.modelNames(vehicles, extra)
     return names
 end
 
--- Returns the speed cap in km/h for a street name. Exact street lists win over patterns.
+-- Returns the speed cap (in cfg.unit) for a street name. Exact street lists win over patterns.
 function KsSpeedLimit.limitFor(street, cfg)
     local name = lower(street)
     for _, exact in ipairs(cfg.cityStreets or {}) do

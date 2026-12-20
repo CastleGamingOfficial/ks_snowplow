@@ -4,7 +4,7 @@ game 'gta5'
 name 'ks_snowplow'
 author 'KnightshiftRP'
 description 'KnightshiftRP Statewide Snowplow Operations'
-version '1.1.0'
+version '1.1.1'
 
 ox_lib 'locale'
 
